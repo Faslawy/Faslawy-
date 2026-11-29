@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>فصلاوي | FASLAWY</title>
+    <script>
+      (function () {
+        var base = '/Faslawy1/';
+        var path = window.location.pathname || '/';
+        var sub = path.indexOf(base) === 0 ? path.slice(base.length) : path.replace(/^\/+/, '');
+        sub = sub.replace(/^\/+/, '').replace(/\/+$/, '');
+        var target = base + (sub ? '#/' + sub : '#/');
+        window.location.replace(target + (window.location.search || ''));
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

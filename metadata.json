@@ -1,0 +1,6 @@
+{
+  "name": "فصلاوي | FASLAWY",
+  "description": "منصة عربية متكاملة لإدارة المعلمين والسناتر التعليمية: تسجيل الحضور بكروت QR، متابعة المجموعات والمصروفات والدرجات، وبوابة ولي الأمر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
