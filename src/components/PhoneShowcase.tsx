@@ -138,7 +138,7 @@ export function PhoneShowcase() {
             <div className="flex items-center justify-between bg-gradient-to-l from-[#075B45] to-[#073D32] px-3.5 py-3 text-white">
               <div className="flex items-center gap-2">
                 <img
-                  src="/assets/aistudio/file_00000000ca208243826f387140c2d2c6_f42dbc28.png"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/file_00000000ca208243826f387140c2d2c6_f42dbc28.png`}
                   alt=""
                   referrerPolicy="no-referrer"
                   className="h-6 w-6 rounded-md object-cover"

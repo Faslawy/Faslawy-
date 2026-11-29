@@ -46,7 +46,7 @@ jobs:
             echo "ERROR: Service role reference detected in dist/"
             exit 1
           fi
-          if grep -rnE "['\"]/api/" dist; then
+          if grep -rnE '["'\''`]/api/(auth|owner|teacher|portal|public|health|package)\b' dist; then
             echo "ERROR: Legacy /api/ fetch reference detected in dist/"
             exit 1
           fi

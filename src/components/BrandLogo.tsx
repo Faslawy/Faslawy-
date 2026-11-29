@@ -14,7 +14,7 @@ export function BrandLogo({variant = 'light', size = 'md', subtitle}: BrandLogoP
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
       {!imgError ? (
         <img
-          src="/assets/aistudio/file_00000000ca208243826f387140c2d2c6_f42dbc28.png"
+          src={`${import.meta.env.BASE_URL}assets/aistudio/file_00000000ca208243826f387140c2d2c6_f42dbc28.png`}
           alt="شعار فصلاوي"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
