@@ -34,7 +34,7 @@ function RouteLoadingFallback() {
 
 function getRouteFromLocation(): PublicRoute {
   const hashClean = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-  const pathClean = window.location.pathname.replace(/^\/Faslawy1\/?/, '/').replace(/^\/+/, '');
+  const pathClean = window.location.pathname.replace(/^\/Faslawy-\/?/, '/').replace(/^\/+/, '');
   const candidate = hashClean || pathClean;
   if (candidate === 'login') return 'login';
   if (candidate === 'privacy') return 'privacy';

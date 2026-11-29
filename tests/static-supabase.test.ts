@@ -54,23 +54,23 @@ test('Static frontend has zero service_role secrets and zero legacy /api/ or api
 
 test('GitHub Pages configuration, 404 fallback, PWA manifest paths, and built dist/ invariants', () => {
   const viteCfg = fs.readFileSync(path.join(ROOT, 'vite.config.ts'), 'utf8');
-  assert.match(viteCfg, /base:\s*['"]\/Faslawy1\/['"]/);
-  assert.match(viteCfg, /start_url:\s*['"]\/Faslawy1\/['"]/);
-  assert.match(viteCfg, /scope:\s*['"]\/Faslawy1\/['"]/);
+  assert.match(viteCfg, /base:\s*['"]\/Faslawy-\/['"]/);
+  assert.match(viteCfg, /start_url:\s*['"]\/Faslawy-\/['"]/);
+  assert.match(viteCfg, /scope:\s*['"]\/Faslawy-\/['"]/);
 
   const html404 = fs.readFileSync(path.join(ROOT, 'public', '404.html'), 'utf8');
-  assert.match(html404, /\/Faslawy1\//);
+  assert.match(html404, /\/Faslawy-\//);
   assert.match(html404, /#\/'\s*\+\s*sub/);
 
   const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'deploy.yml'), 'utf8');
   assert.match(workflow, /actions\/deploy-pages@v4/);
-  assert.match(workflow, /static-supabase/);
+  assert.match(workflow, /branches:\s*\n\s*- main/);
 
   const distDir = path.join(ROOT, 'dist');
   if (fs.existsSync(distDir)) {
     const distHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-    assert.match(distHtml, /\/Faslawy1\/assets\//);
-    assert.match(distHtml, /\/Faslawy1\/manifest\.webmanifest/);
+    assert.match(distHtml, /\/Faslawy-\/assets\//);
+    assert.match(distHtml, /\/Faslawy-\/manifest\.webmanifest/);
 
     const manifest = JSON.parse(fs.readFileSync(path.join(distDir, 'manifest.webmanifest'), 'utf8')) as {
       id: string;
@@ -78,10 +78,10 @@ test('GitHub Pages configuration, 404 fallback, PWA manifest paths, and built di
       scope: string;
       icons: Array<{src: string}>;
     };
-    assert.equal(manifest.id, '/Faslawy1/');
-    assert.equal(manifest.start_url, '/Faslawy1/');
-    assert.equal(manifest.scope, '/Faslawy1/');
-    assert.ok(manifest.icons.every((ic) => ic.src.startsWith('/Faslawy1/')));
+    assert.equal(manifest.id, '/Faslawy-/');
+    assert.equal(manifest.start_url, '/Faslawy-/');
+    assert.equal(manifest.scope, '/Faslawy-/');
+    assert.ok(manifest.icons.every((ic) => ic.src.startsWith('/Faslawy-/')));
     assert.ok(fs.existsSync(path.join(distDir, '404.html')));
 
     const distAssets = walkFiles(path.join(distDir, 'assets')).filter((f) => /\.(js|css)$/.test(f));

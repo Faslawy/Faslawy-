@@ -3,7 +3,7 @@ name: Deploy Static Site to GitHub Pages
 on:
   push:
     branches:
-      - static-supabase
+      - main
   workflow_dispatch:
 
 permissions:
