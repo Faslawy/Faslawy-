@@ -53,7 +53,7 @@ AS $$
     AND ss.expires_at > now();
 $$;
 
-CREATE OR REPLACE FUNCTION app.is_teacher_admin(target_teacher_id UUID)
+CREATE OR REPLACE FUNCTION app.is_teacher_admin(tid UUID)
 RETURNS BOOLEAN
 LANGUAGE sql
 STABLE
@@ -64,7 +64,7 @@ AS $$
     SELECT 1
     FROM public.tenant_members tm
     JOIN public.profiles p ON p.user_id = tm.user_id
-    WHERE tm.teacher_id = target_teacher_id
+    WHERE tm.teacher_id = tid
       AND tm.user_id = auth.uid()
       AND tm.role = 'teacher_admin'
       AND tm.status = 'active'
@@ -74,7 +74,7 @@ AS $$
     SELECT 1
     FROM public.support_sessions ss
     JOIN public.profiles p ON p.user_id = ss.admin_user_id
-    WHERE ss.teacher_id = target_teacher_id
+    WHERE ss.teacher_id = tid
       AND ss.admin_user_id = auth.uid()
       AND p.role = 'super_admin'
       AND p.status = 'active'
@@ -83,7 +83,7 @@ AS $$
   );
 $$;
 
-CREATE OR REPLACE FUNCTION app.has_tenant_permission(target_teacher_id UUID, perm_key TEXT)
+CREATE OR REPLACE FUNCTION app.has_tenant_permission(tid UUID, perm TEXT)
 RETURNS BOOLEAN
 LANGUAGE sql
 STABLE
@@ -95,8 +95,8 @@ AS $$
     FROM public.tenant_members tm
     JOIN public.profiles p ON p.user_id = tm.user_id
     LEFT JOIN public.assistant_permissions ap
-      ON ap.member_id = tm.id AND ap.permission_key = perm_key
-    WHERE tm.teacher_id = target_teacher_id
+      ON ap.member_id = tm.id AND ap.permission_key = perm
+    WHERE tm.teacher_id = tid
       AND tm.user_id = auth.uid()
       AND tm.status = 'active'
       AND p.status = 'active'
@@ -106,7 +106,7 @@ AS $$
     SELECT 1
     FROM public.support_sessions ss
     JOIN public.profiles p ON p.user_id = ss.admin_user_id
-    WHERE ss.teacher_id = target_teacher_id
+    WHERE ss.teacher_id = tid
       AND ss.admin_user_id = auth.uid()
       AND p.role = 'super_admin'
       AND p.status = 'active'

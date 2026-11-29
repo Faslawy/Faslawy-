@@ -108,8 +108,8 @@ test('Migration 008 enforces strict tenant isolation, support sessions, RBAC, an
   assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.support_sessions/);
   assert.match(sql, /CREATE POLICY support_sessions_owner_select ON public\.support_sessions/);
   assert.match(sql, /app\.user_teacher_ids\(\)/);
-  assert.match(sql, /app\.is_teacher_admin\(target_teacher_id UUID\)/);
-  assert.match(sql, /app\.has_tenant_permission\(target_teacher_id UUID, perm_key TEXT\)/);
+  assert.match(sql, /app\.is_teacher_admin\(tid UUID\)/);
+  assert.match(sql, /app\.has_tenant_permission\(tid UUID, perm TEXT\)/);
 
   // Finance isolation: assistants without finance_collect/finance_profit_reports cannot read charges
   assert.match(sql, /CREATE POLICY charges_select ON public\.student_charges/);
