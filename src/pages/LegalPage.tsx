@@ -14,7 +14,7 @@ export function LegalPage({mode, onNavigate}: LegalPageProps) {
       <div className="rounded-3xl border border-[#073D32]/10 bg-white p-6 sm:p-10">
         <button
           type="button"
-          onClick={() => onNavigate('landing')}
+          onClick={() => onNavigate('login')}
           className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-bold text-[#075B45] hover:underline"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

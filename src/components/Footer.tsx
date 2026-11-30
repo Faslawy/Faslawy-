@@ -15,7 +15,7 @@ export function Footer({onNavigate}: FooterProps) {
           <div className="md:col-span-2">
             <button
               type="button"
-              onClick={() => onNavigate('landing')}
+              onClick={() => onNavigate('login')}
               className="cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4A63A]"
             >
               <BrandLogo variant="dark" />
@@ -32,7 +32,7 @@ export function Footer({onNavigate}: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('landing', 'features')}
+                  onClick={() => onNavigate('login', 'features')}
                   className="cursor-pointer transition-colors hover:text-white"
                 >
                   المميزات الأساسية
@@ -41,7 +41,7 @@ export function Footer({onNavigate}: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('landing', 'how-it-works')}
+                  onClick={() => onNavigate('login', 'how-it-works')}
                   className="cursor-pointer transition-colors hover:text-white"
                 >
                   كيف يعمل فصلاوي
@@ -50,7 +50,7 @@ export function Footer({onNavigate}: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('landing', 'pricing')}
+                  onClick={() => onNavigate('login', 'pricing')}
                   className="cursor-pointer transition-colors hover:text-white"
                 >
                   الباقات والاشتراكات
@@ -59,7 +59,7 @@ export function Footer({onNavigate}: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('landing', 'faq')}
+                  onClick={() => onNavigate('login', 'faq')}
                   className="cursor-pointer transition-colors hover:text-white"
                 >
                   الأسئلة الشائعة

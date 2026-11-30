@@ -1,4 +1,5 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
+import {motion, useReducedMotion} from 'framer-motion';
 import {ShieldAlert, LogOut} from 'lucide-react';
 import {Navbar, type PublicRoute} from './components/Navbar';
 import {Footer} from './components/Footer';
@@ -7,9 +8,6 @@ import type {AuthUser} from './lib/api';
 import {getSupabaseClient} from './lib/supabase';
 import {endSupportSession, getMyAuthContext, signOutUser} from './lib/supabaseApi';
 
-const LandingPage = lazy(() =>
-  import('./pages/LandingPage').then((m) => ({default: m.LandingPage})),
-);
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({default: m.LoginPage})));
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({default: m.LegalPage})));
 const OwnerDashboard = lazy(() =>
@@ -39,7 +37,7 @@ function getRouteFromLocation(): PublicRoute {
   if (candidate === 'login') return 'login';
   if (candidate === 'privacy') return 'privacy';
   if (candidate === 'terms') return 'terms';
-  return 'landing';
+  return 'login';
 }
 
 export default function App() {
@@ -100,13 +98,13 @@ export default function App() {
   }, []);
 
   const handleNavigate = (nextRoute: PublicRoute, sectionId?: string) => {
-    const targetHash = nextRoute === 'landing' ? '#/' : `#/${nextRoute}`;
+    const targetHash = `#/${nextRoute}`;
     if (window.location.hash !== targetHash) {
       window.history.pushState({}, '', targetHash);
     }
     setRoute(nextRoute);
 
-    if (nextRoute === 'landing' && sectionId) {
+    if (sectionId) {
       window.setTimeout(() => {
         const el = document.getElementById(sectionId);
         el?.scrollIntoView({behavior: 'smooth'});
@@ -116,6 +114,8 @@ export default function App() {
     }
   };
 
+  const reduceMotion = useReducedMotion();
+
   const handleLogout = async () => {
     try {
       await signOutUser();
@@ -123,7 +123,7 @@ export default function App() {
       // ignore
     }
     setUser(null);
-    handleNavigate('landing');
+    handleNavigate('login');
   };
 
   const handleEndSupportSession = async () => {
@@ -219,7 +219,7 @@ export default function App() {
 
       <div className="flex-1">
         <Suspense fallback={<RouteLoadingFallback />}>
-          {route === 'landing' && <LandingPage onNavigate={handleNavigate} />}
+          <motion.div initial={reduceMotion ? false : {opacity: 0, y: 8}} animate={{opacity: 1, y: 0}} transition={{duration: reduceMotion ? 0 : 0.2}} className="min-h-full">
           {route === 'login' && (
             <LoginPage
               onNavigate={handleNavigate}
@@ -228,6 +228,7 @@ export default function App() {
           )}
           {route === 'privacy' && <LegalPage mode="privacy" onNavigate={handleNavigate} />}
           {route === 'terms' && <LegalPage mode="terms" onNavigate={handleNavigate} />}
+          </motion.div>
         </Suspense>
       </div>
 

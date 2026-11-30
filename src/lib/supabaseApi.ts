@@ -19,6 +19,8 @@ export interface PublicPlanRow {
   max_groups: number | null;
   max_assistants: number | null;
   max_monthly_exams: number | null;
+  discount_type: 'none' | 'percent' | 'fixed';
+  discount_value: number;
 }
 
 export interface OwnerOverviewData {
@@ -274,7 +276,7 @@ export async function fetchPublicPlans(): Promise<PublicPlanRow[]> {
   const sb = getSupabaseClient();
   const {data, error} = await sb
     .from('plans')
-    .select('id, name, description, price_egp, duration_days, max_students, max_groups, max_assistants, max_monthly_exams')
+    .select('id, name, description, price_egp, duration_days, max_students, max_groups, max_assistants, max_monthly_exams, discount_type, discount_value')
     .eq('is_public', true)
     .eq('is_active', true)
     .order('price_egp', {ascending: true});
@@ -380,6 +382,8 @@ export async function saveOwnerPlan(
     maxAssistants: number | null;
     maxMonthlyExams: number | null;
     isPublic: boolean;
+    discountType: 'none' | 'percent' | 'fixed';
+    discountValue: number;
   },
 ): Promise<void> {
   const sb = getSupabaseClient();
@@ -394,6 +398,8 @@ export async function saveOwnerPlan(
       p_max_assistants: payload.maxAssistants,
       p_max_monthly_exams: payload.maxMonthlyExams,
       p_is_public: payload.isPublic,
+      p_discount_type: payload.discountType,
+      p_discount_value: payload.discountValue,
     });
     if (error) throw mapSupabaseError(error, 'تعذر إنشاء الباقة.');
   } else {
@@ -409,6 +415,8 @@ export async function saveOwnerPlan(
       p_max_monthly_exams: payload.maxMonthlyExams,
       p_is_public: payload.isPublic,
       p_is_active: true,
+      p_discount_type: payload.discountType,
+      p_discount_value: payload.discountValue,
     });
     if (error) throw mapSupabaseError(error, 'تعذر تحديث الباقة.');
   }
@@ -732,7 +740,7 @@ export async function fetchTeacherStudents(
 export async function createStudent(
   teacherId: string,
   payload: {
-    numericCode: string;
+    numericCode?: string;
     name: string;
     grade: string;
     guardianPhone?: string;

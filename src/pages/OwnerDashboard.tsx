@@ -65,6 +65,8 @@ interface PlanRow {
   max_monthly_exams: number | null;
   is_public: boolean;
   is_active: boolean;
+  discount_type: 'none' | 'percent' | 'fixed';
+  discount_value: number;
 }
 
 interface TeacherRow {
@@ -164,6 +166,8 @@ export function OwnerDashboard({user, onLogout, onStartSupportSession}: OwnerDas
   const [pMaxAssistants, setPMaxAssistants] = useState('3');
   const [pMaxExams, setPMaxExams] = useState('20');
   const [pPublic, setPPublic] = useState(true);
+  const [pDiscountType, setPDiscountType] = useState<'none' | 'percent' | 'fixed'>('none');
+  const [pDiscountValue, setPDiscountValue] = useState('0');
 
   const [renewDays, setRenewDays] = useState('30');
   const [renewAmount, setRenewAmount] = useState('');
@@ -247,6 +251,8 @@ export function OwnerDashboard({user, onLogout, onStartSupportSession}: OwnerDas
       setPMaxAssistants('3');
       setPMaxExams('20');
       setPPublic(true);
+      setPDiscountType('none');
+      setPDiscountValue('0');
     } else {
       setPName(plan.name);
       setPDesc(plan.description || '');
@@ -257,12 +263,19 @@ export function OwnerDashboard({user, onLogout, onStartSupportSession}: OwnerDas
       setPMaxAssistants(plan.max_assistants === null ? '' : String(plan.max_assistants));
       setPMaxExams(plan.max_monthly_exams === null ? '' : String(plan.max_monthly_exams));
       setPPublic(plan.is_public);
+      setPDiscountType(plan.discount_type || 'none');
+      setPDiscountValue(String(plan.discount_value || 0));
     }
   };
 
   const handleSavePlan = async (e: FormEvent) => {
     e.preventDefault();
     if (!showPlanModal) return;
+    const discountValue = Number(pDiscountValue);
+    if (!Number.isFinite(discountValue) || discountValue < 0 || (pDiscountType === 'percent' && discountValue > 100)) {
+      notify('err', 'قيمة الخصم غير صحيحة. النسبة يجب ألا تتجاوز 100%.');
+      return;
+    }
     setSaving(true);
     try {
       const payload = {
@@ -275,6 +288,8 @@ export function OwnerDashboard({user, onLogout, onStartSupportSession}: OwnerDas
         maxAssistants: pMaxAssistants.trim() === '' ? null : Number(pMaxAssistants),
         maxMonthlyExams: pMaxExams.trim() === '' ? null : Number(pMaxExams),
         isPublic: pPublic,
+        discountType: pDiscountType,
+        discountValue,
       };
       await saveOwnerPlan(showPlanModal === 'new' ? null : showPlanModal.id, payload);
       notify('ok', showPlanModal === 'new' ? 'تم إنشاء الباقة بنجاح.' : 'تم تحديث الباقة بنجاح.');
@@ -1242,6 +1257,18 @@ export function OwnerDashboard({user, onLogout, onStartSupportSession}: OwnerDas
                   onChange={(e) => setPPrice(e.target.value)}
                   className="min-h-[42px] w-full rounded-xl border border-[#073D32]/15 px-3 text-left text-sm"
                 />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-bold">نوع الخصم</label>
+                <select value={pDiscountType} onChange={(e) => setPDiscountType(e.target.value as typeof pDiscountType)} className="min-h-[42px] w-full rounded-xl border border-[#073D32]/15 bg-white px-3 text-sm">
+                  <option value="none">بدون خصم</option>
+                  <option value="percent">نسبة مئوية (%)</option>
+                  <option value="fixed">مبلغ ثابت (ج.م)</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-bold">قيمة الخصم</label>
+                <input type="number" min="0" max={pDiscountType === 'percent' ? 100 : undefined} step="0.01" dir="ltr" value={pDiscountValue} onChange={(e) => setPDiscountValue(e.target.value)} className="min-h-[42px] w-full rounded-xl border border-[#073D32]/15 px-3 text-left text-sm" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-bold">المدة (بالأيام)</label>

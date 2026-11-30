@@ -59,7 +59,6 @@ export function StudentsAndCardsTab({
   const [qrDataUrls, setQrDataUrls] = useState<Record<string, string>>({});
 
   // Student form fields
-  const [numericCode, setNumericCode] = useState('');
   const [name, setName] = useState('');
   const [grade, setGrade] = useState('');
   const [guardianPhone, setGuardianPhone] = useState('');
@@ -115,7 +114,6 @@ export function StudentsAndCardsTab({
     setSaving(true);
     try {
       await createStudent(teacherId, {
-        numericCode: numericCode.trim(),
         name: name.trim(),
         grade: grade.trim(),
         guardianPhone: guardianPhone.trim() || undefined,
@@ -123,7 +121,6 @@ export function StudentsAndCardsTab({
         groupIds: selectedGroupIds,
       });
       setShowAdd(false);
-      setNumericCode('');
       setName('');
       setGrade('');
       setGuardianPhone('');
@@ -232,7 +229,7 @@ export function StudentsAndCardsTab({
     if (statusFilter !== 'all' && s.status !== statusFilter) return false;
     if (!search.trim()) return true;
     const q = search.trim().toLowerCase();
-    return s.name.toLowerCase().includes(q) || s.numeric_code.toLowerCase().includes(q);
+    return s.name.toLowerCase().includes(q) || s.numeric_code.toLowerCase().includes(q) || (s.student_code || '').toLowerCase().includes(q) || (s.guardian_phone || '').includes(q);
   });
 
   const renderCardCanvas = (student: StudentItem, compact = false) => {
@@ -308,7 +305,7 @@ export function StudentsAndCardsTab({
           }}
           className="absolute rounded-full bg-[#D4A63A] px-3 py-0.5 font-extrabold tabular-nums shadow-xs"
         >
-          #{student.numeric_code}
+          {student.student_code || student.numeric_code}
         </div>
       </div>
     );
@@ -388,8 +385,7 @@ export function StudentsAndCardsTab({
             <button
               type="button"
               onClick={() => {
-                setNumericCode('');
-                setName('');
+                          setName('');
                 setGrade('');
                 setGuardianPhone('');
                 setNotes('');
@@ -772,17 +768,8 @@ export function StudentsAndCardsTab({
               </button>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block text-xs font-bold">الكود الرقمي (يحفظ الأصفار)</label>
-                <input
-                  required
-                  dir="ltr"
-                  pattern="[0-9]+"
-                  value={numericCode}
-                  onChange={(e) => setNumericCode(e.target.value)}
-                  placeholder="01042"
-                  className="min-h-[42px] w-full rounded-xl border border-[#073D32]/15 px-3 text-left text-sm"
-                />
+              <div className="rounded-xl border border-[#0B8060]/20 bg-[#EAF4EF] px-3 py-3 text-xs font-bold text-[#075B45]">
+                كود الطالب والباركود يتم توليدهما تلقائيًا بعد الحفظ.
               </div>
               <div>
                 <label className="mb-1 block text-xs font-bold">الصف الدراسي</label>

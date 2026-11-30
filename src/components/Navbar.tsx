@@ -3,7 +3,7 @@ import {Menu, X, LogIn, ArrowLeft} from 'lucide-react';
 import {BrandLogo} from './BrandLogo';
 import {PWAInstallButton} from './PWAInstallButton';
 
-export type PublicRoute = 'landing' | 'login' | 'privacy' | 'terms';
+export type PublicRoute = 'login' | 'login' | 'privacy' | 'terms';
 
 interface NavbarProps {
   currentRoute: PublicRoute;
@@ -22,7 +22,7 @@ export function Navbar({currentRoute, onNavigate}: NavbarProps) {
 
   const handleSectionClick = (sectionId: string) => {
     setMobileMenuOpen(false);
-    onNavigate('landing', sectionId);
+    onNavigate('login', sectionId);
   };
 
   return (
@@ -33,7 +33,7 @@ export function Navbar({currentRoute, onNavigate}: NavbarProps) {
           type="button"
           onClick={() => {
             setMobileMenuOpen(false);
-            onNavigate('landing');
+            onNavigate('login');
           }}
           className="cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#075B45]"
           aria-label="العودة إلى الرئيسية - فصلاوي"

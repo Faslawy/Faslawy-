@@ -419,7 +419,7 @@ export function LoginPage({onNavigate, onAuthenticated}: LoginPageProps) {
           <div className="mt-6 border-t border-[#073D32]/10 pt-4 text-center">
             <button
               type="button"
-              onClick={() => onNavigate('landing')}
+              onClick={() => onNavigate('login')}
               className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#075B45] hover:underline"
             >
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

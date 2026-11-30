@@ -39,6 +39,8 @@ export interface StudentGroupRef {
 export interface StudentItem {
   id: string;
   numeric_code: string;
+  student_code?: string;
+  barcode_value?: string;
   name: string;
   grade: string;
   guardian_phone: string | null;
